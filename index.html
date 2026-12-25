@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <meta name="description" content="Интерактивный тренажёр по физиологии: ЖВС и ВНС.">
+  <title>Физиология — тренажёр</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="На главную">
+      <span class="brand-mark">φ</span><span>physio<span class="brand-dot">.</span></span>
+    </a>
+    <div class="top-actions">
+      <span class="save-state"><i></i> прогресс сохраняется</span>
+      <button class="icon-btn" id="themeToggle" aria-label="Переключить тему" title="Переключить тему">☼</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section id="homeView">
+      <div class="hero">
+        <div class="eyebrow"><span class="eyebrow-line"></span> ТРЕНАЖЁР ПО НОРМАЛЬНОЙ ФИЗИОЛОГИИ</div>
+        <h1>Знания, которые<br><span>работают.</span></h1>
+        <p class="hero-copy">Тренируйся в своём темпе, отслеживай прогресс и возвращайся к сложным вопросам.</p>
+        <div class="hero-stats">
+          <div><strong id="totalCount">387</strong><span>вопросов в базе</span></div>
+          <div><strong id="solvedCount">0</strong><span>решено тобой</span></div>
+          <div><strong id="accuracyCount">—</strong><span>точность ответов</span></div>
+        </div>
+      </div>
+
+      <div class="section-heading">
+        <div><div class="eyebrow">ВЫБЕРИ НАПРАВЛЕНИЕ</div><h2>Что будем повторять?</h2></div>
+        <span class="muted small">387 вопросов</span>
+      </div>
+      <div class="topic-grid">
+        <button class="topic-card topic-vns" data-category="vns">
+          <div class="topic-top"><span class="topic-icon">⌁</span><span class="topic-arrow">↗</span></div>
+          <div class="topic-kicker">РАЗДЕЛ 01</div><h3>Вегетативная<br>нервная система</h3>
+          <div class="topic-bottom"><span>177 вопросов</span><span class="topic-progress"><i id="vnsProgress"></i></span></div>
+        </button>
+        <button class="topic-card topic-gvs" data-category="gvs">
+          <div class="topic-top"><span class="topic-icon">◉</span><span class="topic-arrow">↗</span></div>
+          <div class="topic-kicker">РАЗДЕЛ 02</div><h3>Железы внутренней<br>секреции</h3>
+          <div class="topic-bottom"><span>189 вопросов</span><span class="topic-progress"><i id="gvsProgress"></i></span></div>
+        </button>
+        <button class="topic-card topic-extra" data-category="extra">
+          <div class="topic-top"><span class="topic-icon">＋</span><span class="topic-arrow">↗</span></div>
+          <div class="topic-kicker">РАЗДЕЛ 03</div><h3>Дополнительные<br>вопросы</h3>
+          <div class="topic-bottom"><span>21 вопрос</span><span class="topic-progress"><i id="extraProgress"></i></span></div>
+        </button>
+      </div>
+
+      <div class="section-heading modes-heading">
+        <div><div class="eyebrow">ФОРМАТ ЗАНЯТИЯ</div><h2>Выбери режим</h2></div>
+      </div>
+      <div class="mode-grid">
+        <button class="mode-card" id="studyMode"><span class="mode-icon">✳</span><span><b>Тренировка</b><small>Ответ и разбор сразу после выбора</small></span><span class="mode-chevron">→</span></button>
+        <button class="mode-card" id="examMode"><span class="mode-icon">◷</span><span><b>Экзамен</b><small>Без подсказок, результат в конце</small></span><span class="mode-chevron">→</span></button>
+        <button class="mode-card" id="mistakesMode"><span class="mode-icon">↻</span><span><b>Работа над ошибками</b><small>Повтор вопросов с неверными ответами</small></span><span class="mode-chevron">→</span></button>
+      </div>
+      <footer class="home-footer"><span>Сделано для спокойной и системной подготовки.</span><span>PHYSIOLOGY / SSMU</span></footer>
+    </section>
+
+    <section id="quizView" class="hidden">
+      <div class="quiz-nav">
+        <button class="back-btn" id="backHome">← <span>К разделам</span></button>
+        <div class="quiz-meta"><span id="quizModeLabel">ТРЕНИРОВКА</span><span class="meta-sep">·</span><span id="quizCategoryLabel">ВНС</span></div>
+        <button class="quiet-btn" id="quitQuiz">Завершить</button>
+      </div>
+      <div class="progress-row"><div class="progress-track"><i id="quizProgress"></i></div><span id="questionCounter">1 / 20</span></div>
+      <div class="question-wrap">
+        <div class="question-label"><span id="questionNumber">ВОПРОС 01</span><span class="pill" id="questionSource">ВНС</span></div>
+        <h2 id="questionText">Загрузка вопроса…</h2>
+        <div id="optionsList" class="options-list"></div>
+        <div id="feedback" class="feedback hidden" aria-live="polite"></div>
+        <div class="quiz-controls">
+          <button class="text-btn" id="skipQuestion">Пропустить</button>
+          <button class="primary-btn" id="nextQuestion" disabled>Следующий вопрос <span>→</span></button>
+        </div>
+      </div>
+      <div class="quiz-footnote">Можно закрыть страницу — прогресс сохранится на этом устройстве.</div>
+    </section>
+
+    <section id="resultView" class="hidden">
+      <div class="result-top"><button class="back-btn" id="resultHome">← <span>На главную</span></button><span class="eyebrow">СЕССИЯ ЗАВЕРШЕНА</span></div>
+      <div class="result-card">
+        <div class="result-symbol" id="resultSymbol">✦</div>
+        <div class="eyebrow">ТВОЙ РЕЗУЛЬТАТ</div>
+        <h1 id="resultTitle">Хорошая работа!</h1>
+        <div class="score-line"><strong id="resultPercent">0%</strong><span id="resultFraction">0 из 0 правильных</span></div>
+        <div class="result-bar"><i id="resultBar"></i></div>
+        <div class="result-stats"><div><strong id="resultCorrect">0</strong><span>правильно</span></div><div><strong id="resultWrong">0</strong><span>ошибки</span></div><div><strong id="resultSkipped">0</strong><span>пропущено</span></div></div>
+        <button class="primary-btn full-btn" id="retryWrong">Повторить ошибки <span>→</span></button>
+        <button class="secondary-btn full-btn" id="resultAgain">Новая тренировка</button>
+      </div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
